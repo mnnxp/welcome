@@ -130,23 +130,56 @@
     },
     "how_it_works": {
         "title": "工作原理",
-        "steps": [
+        "subtitle": "三个层级与文件版本",
+        "levels": [
             {
-                "number": 1,
-                "title": "保存项目至云端",
-                "description": "将FreeCAD或Blender中的3D模型直接导出到CADBase云存储。通过版本控制和团队访问管理来组织文件。"
+                "title": "组件",
+                "tag": "primary",
+                "description": "零件、装配体、产品或项目——您的工作对象。",
+                "note": "文档：数据手册、操作指南、证书"
             },
             {
-                "number": 2,
-                "title": "项目协作",
-                "description": "为同事和合作伙伴授予访问权限。实时跟踪变更并管理项目版本，保持完全可见性。"
+                "title": "修改版本",
+                "tag": "link",
+                "description": "组件的具体型号或修改版本：不同尺寸、材料或紧固件。",
+                "note": "文档：规格书、PDF 图纸"
             },
             {
-                "number": 3,
-                "title": "管理工作空间",
-                "description": "创建组件库，配置访问权限，并为所有项目维护安全的云备份。"
+                "title": "文件集",
+                "tag": "info",
+                "description": "按软件或用途分组的文件。一个修改版本可以包含多个文件集。",
+                "note": "原生格式文件：模型、装配体、图纸、CAE 分析"
             }
-        ]
+        ],
+        "example": {
+            "name": "轴承 608",
+            "mod": "608-2RS",
+            "other_mod": {
+                "name": "608-ZZ",
+                "note": "拥有独立的文档和文件集。"
+            },
+            "set_note": "一个修改版本可以有多个文件集，每个对应一种软件或格式。",
+            "sets": [
+                {
+                    "name": "FreeCAD",
+                    "files": [
+                        { "file": "608-2RS.FCStd", "versions": ["v3", "v2", "v1"] }
+                    ]
+                },
+                {
+                    "name": "Blender",
+                    "files": [
+                        { "file": "608-2RS.blend", "versions": ["v1"] }
+                    ]
+                },
+                {
+                    "name": "STEP",
+                    "files": [
+                        { "file": "608-2RS.stp", "versions": ["v2", "v1"] }
+                    ]
+                }
+            ]
+        }
     },
     "cta": {
         "title": "准备好管理您的项目了吗？",

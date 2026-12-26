@@ -129,24 +129,57 @@
         ]
     },
     "how_it_works": {
-        "title": "How It Works",
-        "steps": [
+        "title": "How it works",
+        "subtitle": "Three levels and file versions",
+        "levels": [
             {
-                "number": 1,
-                "title": "Save Projects to Cloud",
-                "description": "Export 3D models from FreeCAD or Blender directly to CADBase cloud storage. Organize files with version control and team access management."
+                "title": "Component",
+                "tag": "primary",
+                "description": "A part, assembly, product, or project — what you are working on.",
+                "note": "Documents: datasheet, manual, certificate"
             },
             {
-                "number": 2,
-                "title": "Collaborate on Projects",
-                "description": "Grant access to colleagues and partners. Track changes and manage project versions in real-time with full visibility."
+                "title": "Modification",
+                "tag": "link",
+                "description": "A variant or execution of the component: different size, material, or fasteners.",
+                "note": "Documents: specification, PDF drawings"
             },
             {
-                "number": 3,
-                "title": "Organize Workspace",
-                "description": "Create component libraries, configure access permissions, and maintain secure cloud backups of all your projects."
+                "title": "Fileset",
+                "tag": "info",
+                "description": "Groups of files by program or purpose. A modification can have several.",
+                "note": "Native files: models, assemblies, drawings, CAE simulations"
             }
-        ]
+        ],
+        "example": {
+            "name": "Bearing 608",
+            "mod": "608-2RS",
+            "other_mod": {
+                "name": "608-ZZ",
+                "note": "Has its own documents and filesets."
+            },
+            "set_note": "A single modification can have multiple filesets, one per program or format.",
+            "sets": [
+                {
+                    "name": "FreeCAD",
+                    "files": [
+                        { "file": "608-2RS.FCStd", "versions": ["v3", "v2", "v1"] }
+                    ]
+                },
+                {
+                    "name": "Blender",
+                    "files": [
+                        { "file": "608-2RS.blend", "versions": ["v1"] }
+                    ]
+                },
+                {
+                    "name": "STEP",
+                    "files": [
+                        { "file": "608-2RS.stp", "versions": ["v2", "v1"] }
+                    ]
+                }
+            ]
+        }
     },
     "cta": {
         "title": "Ready to organize your projects?",

@@ -119,22 +119,72 @@
 </section>
 
 <!-- How It Works -->
-<section id="hiw" class="section">
-    <div class="container">
-        <div class="has-text-centered mb-6">
-            <h2 class="title is-2">{{ how_it_works.title }}</h2>
-        </div>
-
-        <div class="columns is-vcentered">
-            {% for step in how_it_works.steps %}
-            <div class="column">
-                <div class="step-number">{{ step.number }}</div>
-                <h3 class="title is-4">{{ step.title }}</h3>
-                <p>{{ step.description }}</p>
-            </div>
-            {% endfor %}
-        </div>
+<section id="structure" class="section has-background-light">
+  <div class="container">
+    <div class="has-text-centered mb-6 cdbs-rv">
+      <h2 class="title is-2">{{ how_it_works.title }}</h2>
+      <p class="subtitle">{{ how_it_works.subtitle }}</p>
     </div>
+    <div class="columns is-variable is-6">
+      <div class="column is-4-desktop">
+        {% for level in how_it_works.levels %}
+        <div class="mb-5">
+          <div class="is-flex is-align-items-center mb-1">
+            <h3 class="title is-6 mb-0 tag is-{{ level.tag }} is-light has-text-weight-bold mr-2">
+              {{ loop.index }} · {{ level.title }}
+            </h3>
+          </div>
+          <p class="is-size-6">{{ level.description }}</p>
+          <p class="is-size-7 has-text-grey mt-1">{{ level.note }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="column is-8-desktop">
+        <div class="box p-5 p-4-mobile">
+          <div class="is-flex is-align-items-center is-flex-wrap-wrap">
+            <span class="tag is-size-6 is-{{ how_it_works.levels[0].tag }} is-light has-text-weight-bold mr-2">1 · {{ how_it_works.levels[0].title }}</span>
+            <strong class="is-size-4 mr-2">{{ how_it_works.example.name }}</strong>
+          </div>
+          <div class="ml-5 mt-4">
+            <div class="is-flex is-align-items-center is-flex-wrap-wrap">
+              <span class="tag is-size-6 is-{{ how_it_works.levels[1].tag }} is-light has-text-weight-bold mr-2">2 · {{ how_it_works.levels[1].title }}</span>
+              <strong class="is-size-5">{{ how_it_works.example.mod }}</strong>
+            </div>
+            <div class="is-flex is-align-items-center is-flex-wrap-wrap mt-4 mb-2 ml-5">
+              <span class="tag is-size-6 is-{{ how_it_works.levels[2].tag }} is-light has-text-weight-bold">3 · {{ how_it_works.levels[2].title }}</span>
+            </div>
+            <p class="is-size-7 has-text-grey mb-2 ml-5">{{ how_it_works.example.set_note }}</p>
+            <div class="columns is-variable is-3 is-multiline ml-5">
+              {% for set in how_it_works.example.sets %}
+              <div class="column is-4-desktop is-12-tablet">
+                <div class="box has-background-light p-3">
+                  <p class="is-size-7 has-text-weight-bold mb-2">{{ set.name }}</p>
+                  {% for item in set.files %}
+                  <div class="{{ 'mb-2' if not loop.last }}">
+                    <span class="is-size-7 is-block mb-1">{{ item.file }}</span>
+                    <div class="tags">
+                      {% for v in item.versions %}
+                      <span class="tag {{ 'is-success' if loop.first else 'is-light' }} is-small">{{ v }}</span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="ml-5 mt-4">
+            <div class="is-flex is-align-items-center is-flex-wrap-wrap">
+              <span class="tag is-size-6 is-{{ how_it_works.levels[1].tag }} is-light has-text-weight-bold mr-2">2 · {{ how_it_works.levels[1].title }}</span>
+              <strong class="is-size-5">{{ how_it_works.example.other_mod.name }}</strong>
+            </div>
+            <p class="is-size-7 has-text-grey mt-1">{{ how_it_works.example.other_mod.note }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Overviews Section -->
