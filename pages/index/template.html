@@ -191,7 +191,7 @@
             <p class="subtitle">{{ overviews.hero.subtitle }}</p>
         </div>
         <div class="columns is-multiline">
-            {% for article in overviews.articles[:3] %}
+            {% for article in overviews.articles[-3:] | reverse %}
             <div class="column is-4 article-column">
                 <a class="card article-card-link" {{ article.url | smart_url(meta.base_url, page_name) }} >
                 <div class="card article-card">
