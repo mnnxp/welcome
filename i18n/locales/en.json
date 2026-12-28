@@ -167,8 +167,8 @@
             {
                 "title": "Fileset",
                 "tag": "info",
-                "description": "Groups of files by program or purpose. A modification can have several.",
-                "note": "Native files: models, assemblies, drawings, CAE simulations"
+                "description": "Groups of files by program or format.",
+                "note": "Native and exchange formats: models, assemblies, drawings, CAE simulations"
             }
         ],
         "example": {
